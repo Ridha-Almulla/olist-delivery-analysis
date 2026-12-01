@@ -1,12 +1,18 @@
--- 06_review_score_checks: review scores
--- Goal: check empty scores and the score range.
--- Result: 99,224 rows, 99,224 with a score. Scores from 1 to 5.
--- Finding: no empty scores, and all scores are valid.
--- Decision: none needed.
+-- 06_review_score_checks: review columns used in the analysis
+-- Goal: check the review columns that Q2 needs.
+--   review_score: for the average score.
+--   order_id: to join reviews to orders.
+--   review_answer_timestamp: to pick the latest review.
+--     (In PostgreSQL, NULLs come first with DESC, so a NULL here
+--      would be picked as the "latest" review.)
+-- Result: 99,224 rows. No missing score, order_id, or answer time.
+--   Scores range from 1 to 5.
+-- Decision: no cleaning needed.
 
-SELECT
-  COUNT(*)            AS all_rows,
-  COUNT(review_score) AS rows_with_score,
-  MIN(review_score)   AS min_score,
-  MAX(review_score)   AS max_score
+SELECT COUNT(*) AS all_rows,
+       COUNT(review_score) AS rows_with_score,
+       COUNT(order_id) AS rows_with_order,
+       COUNT(review_answer_timestamp) AS rows_with_answer_time,
+       MIN(review_score) AS min_score,
+       MAX(review_score) AS max_score
 FROM order_reviews;

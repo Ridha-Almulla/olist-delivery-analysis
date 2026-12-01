@@ -5,7 +5,7 @@
 --   2 have no carrier date.
 --   23 have carrier date after customer delivery date.
 -- Decision 1: exclude the 8 orders with no customer date from delay analysis.
--- Decision 2: keep the 25 orders with a wrong carrier date for the delay rate,
+-- Decision 2: keep the 25 orders with a wrong or missing carrier date for the delay rate,
 --   but exclude them from the seller vs carrier question.
 
 SELECT
